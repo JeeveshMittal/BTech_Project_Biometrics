@@ -1,0 +1,9 @@
+﻿insightface==2.1
+onnxruntime==1.32.0
+opencv-python==5.0.0
+numpy==2.1.3
+cryptography
+keyring
+nbformat==5.10.4
+nbclient==0.10.2
+ipykernel

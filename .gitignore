@@ -1,0 +1,11 @@
+﻿.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+CASIA-FaceV5/
+outputs/casia50_smoke/insightface_models/
+outputs/casia50_smoke/encrypted_templates/
+outputs/casia50_smoke/device_keys/
+outputs/evaluation_*/manifest.csv
+outputs/evaluation_*/
+!outputs/evaluation_*/README.md

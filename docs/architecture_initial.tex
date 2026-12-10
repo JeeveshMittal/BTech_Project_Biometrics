@@ -1,0 +1,376 @@
+%% 
+%% Copyright 2007-2024 Elsevier Ltd
+%% 
+%% This file is part of the 'Elsarticle Bundle'.
+%% ---------------------------------------------
+%% 
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.3 of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.3 or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%% 
+%% The list of all files belonging to the 'Elsarticle Bundle' is
+%% given in the file `manifest.txt'.
+%% 
+%% Template article for Elsevier's document class `elsarticle'
+%% with numbered style bibliographic references
+%% SP 2008/03/01
+%% $Id: elsarticle-template-num.tex 249 2024-04-06 10:51:24Z rishi $
+%%
+\documentclass[preprint,12pt]{elsarticle}
+
+%% Use the option review to obtain double line spacing
+%% \documentclass[authoryear,preprint,review,12pt]{elsarticle}
+
+%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn
+%% for a journal layout:
+%% \documentclass[final,1p,times]{elsarticle}
+%% \documentclass[final,1p,times,twocolumn]{elsarticle}
+%% \documentclass[final,3p,times]{elsarticle}
+%% \documentclass[final,3p,times,twocolumn]{elsarticle}
+%% \documentclass[final,5p,times]{elsarticle}
+%% \documentclass[final,5p,times,twocolumn]{elsarticle}
+
+%% For including figures, graphicx.sty has been loaded in
+%% elsarticle.cls. If you prefer to use the old commands
+%% please give \usepackage{epsfig}
+
+%% The amssymb package provides various useful mathematical symbols
+\usepackage{amssymb}
+%% The amsmath package provides various useful equation environments.
+\usepackage{amsmath}
+%% The amsthm package provides extended theorem environments
+%% \usepackage{amsthm}
+
+%% The lineno packages adds line numbers. Start line numbering with
+%% \begin{linenumbers}, end it with \end{linenumbers}. Or switch it on
+%% for the whole article with \linenumbers.
+%% \usepackage{lineno}
+
+\journal{}
+
+\begin{document}
+
+\begin{frontmatter}
+
+%% Title, authors and addresses
+
+%% use the tnoteref command within \title for footnotes;
+%% use the tnotetext command for theassociated footnote;
+%% use the fnref command within \author or \affiliation for footnotes;
+%% use the fntext command for theassociated footnote;
+%% use the corref command within \author for corresponding author footnotes;
+%% use the cortext command for theassociated footnote;
+%% use the ead command for the email address,
+%% and the form \ead[url] for the home page:
+%% \title{Title\tnoteref{label1}}
+%% \tnotetext[label1]{}
+%% \author{Name\corref{cor1}\fnref{label2}}
+%% \ead{email address}
+%% \ead[url]{home page}
+%% \fntext[label2]{}
+%% \cortext[cor1]{}
+%% \affiliation{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+%% \fntext[label3]{}
+
+\title{Privacy-Preserving Continuous Biometric Authentication on Deep Embeddings: 500-Identity CASIA-FaceV5 Evaluation}
+
+%% use optional labels to link authors explicitly to addresses:
+%% \author[label1,label2]{}
+%% \affiliation[label1]{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+%%
+%% \affiliation[label2]{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+
+\author{} %% Author name
+
+%% Author affiliation
+\affiliation{organization={},%Department and Organization
+            addressline={}, 
+            city={},
+            postcode={}, 
+            state={},
+            country={}}
+
+%% Abstract
+\begin{abstract}
+%% Text of abstract
+Continuous biometric authentication can detect when the person using an active device changes without requiring repeated manual logins. This paper describes a face-only prototype and reports a static verification experiment using all 500 identities in CASIA-FaceV5. Face detection, alignment, embedding extraction, and matching used InsightFace buffalo\_l locally. A disjoint identity split assigned 250 identities to threshold calibration and 250 to held-out testing. At a calibration threshold of 0.4652 cosine similarity, the test set produced 8 false accepts among 249,000 impostor comparisons and 0 false rejects among 1,000 genuine comparisons, corresponding to 99.9984\% balanced accuracy for this split. These results are exploratory and do not measure temporal continuous authentication. AES-GCM template encryption and Ed25519 signed decisions were exercised in a separate 50-identity prototype using ephemeral keys; persistent OS key custody remains unverified.
+\end{abstract}
+
+%%Graphical abstract
+\begin{graphicalabstract}
+%\includegraphics{grabs}
+\end{graphicalabstract}
+
+%%Research highlights
+\begin{highlights}
+\item Face images and embeddings remain within the client during authentication.
+\item AES-GCM protects the local template while the device keystore retains its key.
+\item Nonce-bound signed decisions support replay-resistant session management.
+\item A 500-identity static evaluation produced 8 false accepts in 249,000 impostor trials and zero false rejects in 1,000 genuine trials; continuous-session performance remains future work.
+\end{highlights}
+
+%% Keywords
+\begin{keyword}
+%% keywords here, in the form: keyword \sep keyword
+Continuous authentication \sep Face biometrics \sep Deep embeddings \sep Template protection \sep AES-GCM
+
+%% PACS codes here, in the form: \PACS code \sep code
+
+%% MSC codes here, in the form: \MSC code \sep code
+%% or \MSC[2008] code \sep code (2000 is the default)
+
+\end{keyword}
+
+\end{frontmatter}
+
+%% Add \usepackage{lineno} before \begin{document} and uncomment 
+%% following line to enable line numbers
+%% \linenumbers
+
+%% main text
+%%
+
+%% Use \section commands to start a section
+\section{Introduction and Scope}
+\label{sec1}
+%% Labels are used to cross-reference an item using \ref command.
+
+One-time login checks do not show whether the same person continues to use an unlocked session. This project proposes continuous face verification during a session, local protection of the enrollment template, and server-side session policy. The initial prototype uses one face modality and one enrolled device. Behavioural biometrics, multimodal score fusion, and cryptographic matching across servers are future extensions.
+
+%% Use \subsection commands to start a subsection.
+\subsection{Architecture and Trust Boundaries}
+\label{subsec1}
+
+The architecture separates the client application, device keystore, and server-side session manager. The client is the trusted capture and matching boundary. The server is not trusted with face images or embeddings. The system therefore aims to protect biometric data from the application server, rather than to perform secure matching in the encrypted domain.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{p{0.20\linewidth} p{0.39\linewidth} p{0.34\linewidth}}
+Component & Responsibilities & Data visible to component \\
+\hline
+Client application & Capture, quality checks, alignment, embedding extraction, local matching, score smoothing, and decision generation & Temporary frames, plaintext embeddings, decrypted local template \\
+Device keystore & Protect template-encryption and client-signing keys & Key material within the operating-system security boundary \\
+Session manager & Issue nonce, verify signed decision and freshness, apply session policy, record minimal events & Session identifier, nonce, signed decision, timestamp, operational metadata \\
+\end{tabular}
+\caption{Initial components and trust boundaries.}\label{tab:components}
+\end{table}
+
+The principal data flow is camera frame $\rightarrow$ quality gate and alignment $\rightarrow$ face encoder $\rightarrow$ normalized embedding $\rightarrow$ local comparison $\rightarrow$ signed decision. Only the decision and its session proof leave the client. Network communication uses standard HTTPS/TLS.
+
+\subsection{Enrollment and Protected Template Storage}
+\label{subsec:enrollment}
+
+Enrollment captures several frames that pass quality checks. Frames with no face, multiple faces, excessive blur, or insufficient illumination are rejected. The same pretrained face encoder used at authentication maps each accepted frame to an embedding. The client normalizes the embeddings and aggregates them into a normalized reference template. Enrollment should include modest pose and lighting variation while remaining short and repeatable.
+
+The client generates a random 256-bit data-encryption key and encrypts the reference vector with AES-GCM. It generates a fresh 96-bit nonce for each encryption under that key. The stored record contains the nonce, ciphertext, authentication tag, model identifier, and template version. The key is retained in the platform keystore and is not stored beside the ciphertext. Re-enrollment replaces the template and key. Raw enrollment images and transient embeddings are discarded after template creation unless separate research consent covers storage.
+
+AES-GCM protects the stored record while the key remains unavailable. It is authenticated encryption, not a one-way biometric transform: an authorized client decrypts the vector for local matching. The design does not claim that embeddings are intrinsically irreversible or that the server can match encrypted vectors.
+
+\subsection{Continuous Authentication and Decision Policy}
+\label{subsec:continuous}
+
+For each authentication window, the server supplies a fresh random nonce. The client samples frames at a configurable low rate and groups them into short, overlapping windows. The quality gate prevents low-quality frames from directly lowering trust. For each valid frame, the face encoder produces a normalized probe vector $\hat{e}_{p}$. The client decrypts the reference vector locally and computes cosine similarity:
+
+%% Use \subsubsection, \paragraph, \subparagraph commands to 
+%% start 3rd, 4th and 5th level sections.
+%% Refer following link for more details.
+%% https://en.wikibooks.org/wiki/LaTeX/Document_Structure#Sectioning_commands
+
+\subsubsection{Similarity and Trust Scoring}
+%% Inline mathematics is tagged between $ symbols.
+Let $e$ denote an encoder output and $\hat{e}=e/\|e\|_2$ its L2-normalized embedding. A probe embedding is compared with the locally decrypted enrollment reference using cosine similarity. The score is an application-level signal, not a cryptographic proof of identity.
+
+%% Displayed equations can be tagged using various environments. 
+%% Single line equations can be tagged using the equation environment.
+\begin{equation}
+s = \hat{e}_{p}^{\mathsf{T}}\hat{e}_{r}, \qquad
+\hat{e}=\frac{e}{\|e\|_2},
+\end{equation}
+
+%% Unnumbered equations are tagged using starred versions of the environment.
+%% amsmath package needs to be loaded for the starred version of equation environment.
+\begin{equation*}
+\mathrm{decision}(q_t)=
+\begin{cases}
+\mathrm{accept}, & q_t \geq \tau_{\mathrm{high}},\\
+\mathrm{step\mbox{-}up}, & \tau_{\mathrm{low}} < q_t < \tau_{\mathrm{high}},\\
+\mathrm{lock}, & q_t \leq \tau_{\mathrm{low}}\text{ for }k\text{ consecutive windows.}
+\end{cases}
+\end{equation*}
+
+%% align or eqnarray environments can be used for multi line equations.
+%% & is used to mark alignment points in equations.
+%% \\ is used to end a row in a multiline equation.
+\begin{align}
+ q_t &= \lambda s_t + (1-\lambda)q_{t-1}, \quad 0<\lambda\leq 1 \\
+      &\text{where }s_t\text{ is the valid-window score and }q_t\text{ is smoothed trust.}
+\end{align}
+
+\begin{eqnarray}
+ d_{\mathrm{cos}}(u,v) &=& 1-\frac{u^{\mathsf{T}}v}{\|u\|_2\|v\|_2} \nonumber\\ %% If equation numbering is not needed for a row use \nonumber.
+ s_t &=& 1-d_{\mathrm{cos}}(\hat{e}_{p,t},\hat{e}_{r})
+\end{eqnarray}
+
+%% Unnumbered versions of align and eqnarray
+\begin{align*}
+\text{Client: camera} \rightarrow \text{quality gate} \rightarrow \text{encoder} \rightarrow \text{local match} \\
+\text{Server: nonce} \rightarrow \text{decision verification} \rightarrow \text{session policy}
+\end{align*}
+
+\begin{eqnarray*}
+\text{Enroll: samples} \rightarrow \text{reference vector} \rightarrow \text{AES-GCM ciphertext} \\
+\text{Authenticate: probe} \rightarrow \text{local score} \rightarrow \text{signed decision}
+\end{eqnarray*}
+
+%% Refer following link for more details.
+%% https://en.wikibooks.org/wiki/LaTeX/Mathematics
+%% https://en.wikibooks.org/wiki/LaTeX/Advanced_Mathematics
+
+%% Use a table environment to create tables.
+%% Refer following link for more details.
+%% https://en.wikibooks.org/wiki/LaTeX/Tables
+\begin{table}[t]%% placement specifier
+%% Use tabular environment to tag the tabular data.
+%% https://en.wikibooks.org/wiki/LaTeX/Tables#The_tabular_environment
+\centering%% For centre alignment of tabular.
+\begin{tabular}{p{0.20\linewidth} p{0.39\linewidth} p{0.34\linewidth}}%% Table column specifiers
+%% Tabular cells are separated by &
+  Component & Responsibility & Data boundary \\ %% A tabular row ends with \\
+  Client & Capture, quality check, embedding, local score and policy & Plaintext biometric processing stays on device \\
+  Keystore & Hold encryption and signing keys & Keys are not stored with ciphertext \\
+  Server & Issue nonce, verify signed decision, manage session & Receives decision metadata only \\
+\end{tabular}
+%% Use \caption command for table caption and label.
+\caption{Architecture components and their data boundaries.}\label{tab:architecture}
+\end{table}
+
+
+%% Use figure environment to create figures
+%% Refer following link for more details.
+%% https://en.wikibooks.org/wiki/LaTeX/Floats,_Figures_and_Captions
+\begin{figure}[t]%% placement specifier
+%% Use \includegraphics command to insert graphic files. Place graphics files in 
+%% working directory.
+\centering%% For centre alignment of image.
+\fbox{\parbox{0.92\linewidth}{\centering
+Client: camera $\rightarrow$ quality check and alignment $\rightarrow$ face encoder $\rightarrow$ local match\\[4pt]
+Device keystore: AES-GCM key and decision-signing key\\[4pt]
+Client: accept / step-up / lock $\rightarrow$ nonce-bound signed decision\\[4pt]
+Server: signature and replay check $\rightarrow$ session policy and minimal audit
+}}
+%% Use \caption command for figure caption and label.
+\caption{Proposed client-side continuous authentication architecture. Face images and embeddings remain inside the client trust boundary.}\label{fig:architecture}
+%% https://en.wikibooks.org/wiki/LaTeX/Importing_Graphics#Importing_external_graphics
+\end{figure}
+
+
+%% The Appendices part is started with the command \appendix;
+%% appendix sections are then done as normal sections
+\appendix
+\section{Security Assumptions, Evaluation, and Work Plan}
+\label{app1}
+
+The design assumes that the client operating system and device keystore are not compromised, cryptographic randomness is available, and the session manager correctly validates signatures and nonce freshness. The server issues single-use, short-lived nonces. Each decision is bound to the session identifier, nonce, and timestamp; reused or expired challenges are rejected. HTTPS/TLS protects data in transit. Audit events should not contain images or embeddings and should retain only the metadata needed for security review.
+
+AES-GCM protects a copied template store while its key remains unavailable, but it does not make an embedding one-way. The authorized client decrypts the template to perform comparison. This architecture does not provide matching over encrypted vectors or protection from a compromised client, an already-unlocked shared device, or a photo/video presentation attack. Presentation-attack detection may be evaluated as a separate module. Secret sharing, homomorphic encryption, or fuzzy commitment would be a separate extension with its own security and accuracy analysis.
+
+The prototype can use Python, OpenCV for camera capture and preprocessing, NumPy for vector operations, and PyTorch or ONNX Runtime for face inference. The \texttt{cryptography} package provides AES-GCM. FastAPI and SQLite are suitable for a small session API and event store. Model-weight and dataset licenses must be checked before use. Keys should be held by the operating-system keystore, never hard-coded or stored beside ciphertext.
+
+CASIA-FaceV5 is selected for static enrollment and verification experiments. The initial smoke test uses identities 000--049 only: 10 identities for threshold calibration and 40 held-out identities for a quick check. The full dataset contains still images from a single session, so it cannot evaluate continuous authentication over time. The project will also collect a small consented webcam dataset with multiple sessions per participant and varied pose and lighting. Splits must be identity-disjoint where applicable and session-disjoint for continuous evaluation; adjacent frames must not be randomly divided across calibration and test sets. Data should be access-controlled and retained only as authorized by the consent process.
+
+Static evaluation will report FAR, FRR, EER, and ROC/DET curves. Continuous evaluation will additionally report false locks per hour, time to detect a change of user, step-up frequency, per-window latency, and encrypted-template size. Threshold and smoothing parameters will be selected on validation data and frozen before final evaluation. The first comparison is plaintext local-template matching versus encrypted local-template storage with signed decisions. AES-GCM results will not be described as cryptographic matching.
+
+The initial work plan is: (1) finalize the threat model and consent protocol; (2) implement capture, quality checks, embeddings, and static verification; (3) add encrypted template storage and keystore-backed keys; (4) implement window scoring, smoothing, hysteresis, nonce challenges, and signed decisions; and (5) evaluate on identity- and session-separated data and document limitations.
+
+%% For citations use: 
+%%       \cite{<label>} ==> [1]
+
+%%
+\section{Dataset and Experimental Methodology}
+\label{sec:datasetmethod}
+
+The experiment used the locally available CASIA-FaceV5 collection, organized as 500 identity folders containing five BMP face images each. All identity folders were included. A deterministic shuffle with seed 20261209 assigned 250 identities to calibration and 250 disjoint identities to the held-out test split. Within each identity, an enrollment image was selected deterministically by hashing the seed, identity label, and enrollment marker; the remaining four images served as probes. No identity crossed the calibration/test boundary. All 2,500 images yielded exactly one detected face embedding; no images were excluded for detection failure.
+
+The inference pipeline used InsightFace buffalo\_l, comprising SCRFD face detection and the ResNet50@WebFace600K recognition model, through ONNX Runtime with CPU execution. The model's aligned face embedding was L2-normalized. Similarity was computed as the dot product of normalized embeddings, equivalent to cosine similarity, with larger scores indicating greater similarity. Each probe was compared with its identity's enrollment template for a genuine score and with every other enrollment template in its split for impostor scores. The threshold was selected using calibration scores only by minimizing the absolute difference between FAR and FRR; the selected threshold was then frozen for test evaluation.
+
+\begin{equation*}
+\mathrm{FAR}=\frac{\#\{s_{i}\geq\tau: i\text{ is impostor}\}}{N_{\mathrm{imp}}},\qquad
+\mathrm{FRR}=\frac{\#\{s_{g}<\tau: g\text{ is genuine}\}}{N_{\mathrm{gen}}}
+\end{equation*}
+Balanced accuracy is reported as $\tfrac{1}{2}[(1-\mathrm{FRR})+(1-\mathrm{FAR})]$. Because comparisons reuse identities, templates, and probes, the pairwise trials are correlated and must not be interpreted as independent observations.
+
+\section{Results}
+\label{sec:results}
+
+Table~\ref{tab:results500} summarizes the executed 500-identity experiment. The calibration split contained 250 enrolled identities, 1,000 genuine comparisons, and 249,000 impostor comparisons. The selected threshold was 0.4652; calibration FAR was 2/249,000 (0.000803\%) and FRR was 0/1,000. The held-out split also contained 250 identities, 1,000 genuine comparisons, and 249,000 impostor comparisons. Test FAR was 8/249,000 (0.003213\%), test FRR was 0/1,000 (0\%), and balanced accuracy was 99.9984\%. Mean genuine similarity was 0.7692 (median 0.7724); mean impostor similarity was 0.0525 (median 0.0478). Mean image processing latency, including decode, detection, alignment, and embedding, was approximately 118.0 ms on the recorded CPU runtime. All 2,500 images produced one face embedding.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrr}
+Measure & Calibration & Held-out test \\
+Identities & 250 & 250 \\
+Genuine comparisons & 1,000 & 1,000 \\
+Impostor comparisons & 249,000 & 249,000 \\
+Threshold (cosine similarity) & 0.4652 & 0.4652 (frozen) \\
+FAR & 2/249,000 (0.000803\%) & 8/249,000 (0.003213\%) \\
+FRR & 0/1,000 (0\%) & 0/1,000 (0\%) \\
+Balanced accuracy & -- & 99.9984\% \\
+Mean genuine similarity & -- & 0.7692 \\
+Median genuine similarity & -- & 0.7724 \\
+Mean impostor similarity & -- & 0.0525 \\
+Median impostor similarity & -- & 0.0478 \\
+\end{tabular}
+\caption{Static verification results for the deterministic 500-identity protocol. The threshold was selected on calibration identities and frozen for the held-out test.}
+\label{tab:results500}
+\end{table}
+
+These zero-error observations are not a guarantee of generalization. The sample contains a limited set of identities and one-session still images; repeated pair comparisons are statistically dependent. This experiment does not measure video continuity, false locks per hour, time to detect a user change, liveness, presentation-attack resistance, demographic variation, or robustness across sessions and cameras. Balanced accuracy is a class-balanced summary and should be considered together with the separate FAR and FRR counts.
+
+The 200-identity result validates only the biometric scoring path. In the separate 50-identity crypto prototype, templates were encrypted with AES-256-GCM and decisions were signed with Ed25519 and checked against one-use nonces in an in-process session-manager simulation. Keys were ephemeral because Windows Credential Manager was unavailable in the execution session. Persistent keystore protection and the crypto flow on the 200-identity split remain to be completed. The InsightFace public pretrained model weights are restricted to non-commercial research use; the applicable CASIA-FaceV5 acquisition terms must also be checked before redistribution or publication.
+
+The proposed system and evaluation protocol remain an initial research prototype; continuous-session and persistent-key security claims remain to be established experimentally.
+
+%% If you have bib database file and want bibtex to generate the
+%% bibitems, please use
+%%
+%%  \bibliographystyle{elsarticle-num} 
+%%  \bibliography{<your bibdatabase>}
+
+%% else use the following coding to input the bibitems directly in the
+%% TeX file.
+
+%% Refer following link for more details about bibliography and citations.
+%% https://en.wikibooks.org/wiki/LaTeX/Bibliography_Management
+
+\begin{thebibliography}{00}
+
+%% For numbered reference style
+%% \bibitem{label}
+%% Text of bibliographic item
+
+%% Add verified project references here when the final bibliography is selected.
+
+\end{thebibliography}
+\end{document}
+
+\endinput
+%%
+%% End of file `elsarticle-template-num.tex'.
