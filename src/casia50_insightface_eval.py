@@ -24,7 +24,7 @@ from insightface.app import FaceAnalysis
 
 BASE = Path(__file__).resolve().parent.parent
 DATASET = BASE / "CASIA-FaceV5"
-OUTPUT = BASE / "outputs" / "evaluation_200_subject"
+OUTPUT = BASE / "outputs" / "evaluation_500_subject"
 MODEL_ROOT = BASE / "outputs" / "casia50_smoke" / "insightface_models"
 SEED = 20261209
 SUBJECT_LIMIT = 500
@@ -152,12 +152,15 @@ def calibrate(genuine, impostor):
         return None
     scores = np.unique(np.asarray(genuine + impostor, dtype=np.float64))
     candidates = np.concatenate(([-1.0], (scores[:-1] + scores[1:]) / 2, [1.0]))
-    return min(
-        ((abs(far - frr), (far + frr) / 2, -float(t), float(t))
-         for t in candidates
-         for far, frr in [error_rates(genuine, impostor, float(t))]),
-        key=lambda item: item[:3],
-    )[-1]
+    genuine_sorted = np.sort(np.asarray(genuine, dtype=np.float64))
+    impostor_sorted = np.sort(np.asarray(impostor, dtype=np.float64))
+    far = (
+        len(impostor_sorted)
+        - np.searchsorted(impostor_sorted, candidates, side="left")
+    ) / len(impostor_sorted)
+    frr = np.searchsorted(genuine_sorted, candidates, side="left") / len(genuine_sorted)
+    best = np.lexsort((-candidates, (far + frr) / 2, np.abs(far - frr)))[0]
+    return float(candidates[best])
 
 
 def main():
